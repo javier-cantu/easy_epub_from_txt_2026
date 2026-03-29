@@ -1,0 +1,10 @@
+# Pipeline output
+epub_parts/
+*.epub
+
+# Book content
+images/
+
+# OS
+.DS_Store
+Thumbs.db
