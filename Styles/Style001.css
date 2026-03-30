@@ -1,3 +1,36 @@
+/* Rules for fonts */
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url('../Fonts/OpenDyslexic-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url('../Fonts/OpenDyslexic-Bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url('../Fonts/OpenDyslexic-Italic.otf') format('opentype');
+    font-weight: normal;
+    font-style: italic;
+}
+@font-face {
+    font-family: 'OpenDyslexic';
+    src: url('../Fonts/OpenDyslexic-BoldItalic.otf') format('opentype');
+    font-weight: bold;
+    font-style: italic;
+}
+
+body {
+    font-family: 'OpenDyslexic', sans-serif;
+}
+
+
+
+
 /* Reglas simplificadas para centrar imágenes */
 .image-page {
     text-align: center; /* Centra el contenido en línea (incluyendo la figura) */

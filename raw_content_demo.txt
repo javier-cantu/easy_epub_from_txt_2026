@@ -1,77 +1,199 @@
 # =========================================================
 # === BOOK METADATA (Configuration Block) ===
 # =========================================================
-PREFIX: refactor_demo_book
-TITLE: The Refactoring of a Dream
-SUBTITLE: Clean, Modular EPUB Conversion
-AUTHOR: Javier & Gemini
+PREFIX: pipeline_test_v1
+TITLE: Pipeline Test Book
+SUBTITLE: A Comprehensive Test of All Features
+AUTHOR: Javier & Claude
 PUBLISHER: Open Source Publishing
 LANGUAGE: en
 COVER_IMAGE_ART: cover_art.jpg
-FRAGMENT_MODE: sentence_per_line
+FRAGMENT_MODE: sentence_per_xhtml
 # =========================================================
 # === START OF CONTENT ===
 # =========================================================
 
-#level1: Introduction and Core Functionality Test
+#level1: Part One — Text and Sentence Splitting
 
-This section tests basic paragraph structure and line joining.
+#level2: Basic Paragraphs
 
-A simple paragraph with one line break. It should be joined into a single logical paragraph
-by the script 02. The result should only have one '===' at the end.
+This is a simple one-sentence paragraph.
 
-#level2: Custom Class and Inline Formatting Test
+This paragraph has two sentences. This is the second one.
 
-This paragraph tests the new custom class syntax and how it interacts with tokenization.
+This paragraph has three sentences. The second sentence is in the middle. And this is the third one.
 
-The <important>critical data</important> must be highlighted. This <small_caps>acronym</small_caps> is new. We need to check if the class <error>fails</error> to parse properly. Another sentence follows.
+This is a longer paragraph that tests the splitting logic more thoroughly. It has several sentences of varying length. Some are short. Others are considerably longer and contain more complex structures that the tokenizer must handle correctly. This is the last sentence of this paragraph.
 
-#level2: Abbreviation and Title Protection Test
+#level2: Multi-line Raw Input
 
-This paragraph includes various abbreviations and titles defined in the script 02, which must NOT split the sentence.
+This paragraph was written across multiple lines in the raw file and should be processed correctly by Script 01.
+Each line here is a continuation of the same paragraph.
+The script should split them into individual sentences based on punctuation, not line breaks.
+This is the final line of this multi-line paragraph.
 
-The meeting started at 9:00 A.M. and ended at 5:00 P.M. Mr. Smith, Dr. House, and Prof. Miller were present, as well as Sr. Jones and Jr. Peterson. We discussed a lot of topics, e.g., the new U.S. policy, etc. This is true c. 2024.
+#level2: Abbreviations and Titles
 
-#level2: Acronym and Initial Chain Test
+This section tests that abbreviations do not cause incorrect sentence splits.
 
-This tests complex acronyms and name initial chains, including the problematic A.B.C. case.
+The meeting started at 9:00 A.M. and concluded at 5:00 P.M. sharp. Dr. House and Mr. Smith arrived late. Prof. Miller was already there, along with Sr. García and Jr. Peterson. They discussed the new U.S. policy on trade, etc. This is all true c. 2024.
 
-The O.W.L. and N.E.W.T. exams are complex. The U.S.A. delegation arrived in L.A. after discussing the S.P.E.W. report. The D.A. closed the case. The patient replied, "I don't know... I feel like time is stopping." This sentence must remain intact.
+Mrs. Johnson noted that i.e. the core issue was unresolved. She added that e.g. the budget and the timeline were both at risk. vs. last year, the situation was much better. P.S. the report was filed separately.
 
-#level2: Ellipsis and Formatting Test
+#level2: Acronyms
 
-This tests inconsistent ellipsis formats and inline HTML.
+The O.W.L. and N.E.W.T. exams are notoriously difficult. The U.S.A. delegation arrived in L.A. after a long flight. The S.P.E.W. report was discussed at length by the D.A. The R.A.B. file was sealed.
 
-"Very well," said the wizard. "If you will not banish the nag, so be it. . . . Perhaps I shall find a better school. . . ." She then left. A few more tests.... Here are four dots. The text supports <b>bold</b> and <i>italics</i>.
+#level2: Ellipsis — All Formats
 
-Este es un párrafo normal que termina con puntos suspensivos...
-...Y este es uno que comienza con ellos para ver si se pegan a la primera palabra.
-A veces el autor escribe mal y pone muchos puntos . . . . o tal vez pone cinco..... pero el script debería normalizarlos a tres.
+This section tests every ellipsis format the pipeline must handle correctly.
+
+She paused... and then continued speaking without missing a beat.
+
+"I don't know..." he said quietly. "I feel like time is stopping." This sentence must remain intact and not split incorrectly.
+
+"Very well," said the wizard. "If you will not listen, so be it. . . . Perhaps I shall find another way. . . ." She then turned and left without another word.
+
+A few more tests.... Here are four dots in a row.
+
+A veces el autor escribe mal y pone muchos puntos . . . . o tal vez cinco..... pero el pipeline debería manejarlos todos.
 
 '¿Estás seguro de esto?...' preguntó él con duda.
+
 'Lo estoy... totalmente seguro.' respondió ella sin vacilar.
 
 En el limbo queda esto ... rodeado de espacios.
-Pero aquí termina la idea.... 
-...Y aquí empieza la siguiente.
+
+Pero aquí termina la idea....
+
+...Y aquí empieza la siguiente idea, comenzando con puntos suspensivos.
 
 'Espera un momento...'
+
 'No me digas que...'
-'¡Cuidado!'
 
-#level2: Image and Separator Test
+'¡Cuidado con eso!'
 
-@img: diagram_flow.jpg | The new script flow diagram.
+#level2: Bold and Italic Inline Formatting
 
-This is the last paragraph before the conclusion.
+This paragraph tests inline HTML tags that must pass through the pipeline intact.
 
-#level1: Conclusion and Footer Separators
+This sentence has <b>bold text</b> in the middle of it. This one has <i>italic text</i> instead. And this one has both <b>bold</b> and <i>italic</i> in the same sentence.
 
-Final check of the footer separators.
+The <b>most important</b> thing is that these tags survive escaping. The pipeline must not corrupt them. This final sentence has no formatting.
 
-The final chapter is short. We have confirmed the functionality.
+#level2: Questions and Exclamations
+
+Does the pipeline handle question marks correctly? It should split here. This is the next sentence.
+
+What about multiple questions in a row? Does each one split? And does this final statement follow correctly?
+
+This is incredible! The pipeline works perfectly! Or does it? Let us find out.
+
+"Are you sure?" she asked. "Completely sure?" He nodded. "Then let us begin," she said.
 
 • • •
+
+#level1: Part Two — Structure and Hierarchy
+
+#level2: Level Two Section A
+
+This is the first paragraph of Level Two Section A. It has two sentences.
+
+This is the second paragraph of the same section. It also has two sentences.
+
+#level2: Level Two Section B
+
+This is Level Two Section B. It follows directly after Section A.
+
+This paragraph tests that the section boundary between A and B is correctly handled. There should be no content bleed between sections.
+
+#level3: A Level Three Subsection
+
+This is content inside a Level Three subsection. It should appear nested under Section B in the table of contents.
+
+This is the second paragraph of the Level Three subsection. It also has two sentences.
+
+#level2: Level Two Section C — Back to Level Two
+
+After the Level Three subsection, this section returns to Level Two. The hierarchy should reset correctly.
+
+This paragraph confirms the hierarchy is back at Level Two. No Level Three content should appear here.
+
+• • •
+
+#level1: Part Three — Images and Separators
+
+#level2: Single Image
+
+This paragraph appears before the image reference below.
+
+@img: test_image_01.jpg | This is the caption for the first test image.
+
+This paragraph appears after the image. The image should be on its own page between these two paragraphs.
+
+#level2: Multiple Images
+
+This paragraph precedes two consecutive images.
+
+@img: test_image_02.jpg | Caption for the second test image.
+
+@img: test_image_03.jpg | Caption for the third test image, which follows immediately after the second.
+
+This paragraph follows both images and closes the section.
+
+#level2: Separators
+
+This paragraph precedes the first separator below.
+
+• • •
+
+This paragraph is between two separators. It should appear on its own page.
+
+• • •
+
+This paragraph follows the second separator and closes the section.
+
+#level1: Part Four — Edge Cases
+
+#level2: Single Sentence Paragraphs
+
+This paragraph has exactly one sentence.
+
+So does this one.
+
+And this one too.
+
+#level2: Very Long Sentence
+
+This is an unusually long sentence that goes on and on and contains many clauses and subclauses and nested ideas that the pipeline must handle without breaking, splitting incorrectly, or losing any content along the way, and it should ultimately arrive at Script 02 as a single intact line ready to be written into its own XHTML file as expected.
+
+#level2: Numbers and List Dots
+
+The top 3 items are as follows: 
+1. First item on the list. 
+2. Second item on the list. 
+3. Third and final item on the list.
+
+In 1945, the war ended. In 1969, humans landed on the moon. In 2001, a famous film was set. These dates must not cause incorrect splits.
+
+#level2: Mixed Spanish and English
+
+This paragraph mixes English and Spanish content, which the pipeline should handle correctly.
+
+El pipeline debe manejar correctamente el español. Las abreviaturas como Sr. García y Dr. Martínez no deben causar divisiones incorrectas. Esta es la última oración en español.
+
+Back to English now. The pipeline should transition between languages without any issues. This is the final sentence of this mixed paragraph.
+
+#level1: Conclusion
+
+#level2: Final Summary
+
+This is the final section of the test document. It confirms that all major features have been exercised.
+
+The pipeline has been tested with: basic paragraphs, multi-line input, abbreviations, acronyms, ellipsis in all formats, inline bold and italic tags, questions and exclamations, multi-level hierarchy, images, separators, edge cases, and mixed language content.
+
+If this document processes correctly through all three scripts and produces a valid EPUB, the pipeline is working as intended.
 
 • • •
 
